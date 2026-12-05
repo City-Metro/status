@@ -1,0 +1,30 @@
+{
+  "name": "status-api-cm",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+
+  // public/ holds index.html, styles.css, maintenance.js, 404.html, logo.png, hero.svg and 404.svg.
+  // run_worker_first makes the Worker see every request, including the routed sites.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+
+  // Routes and the maintenance.citymetro.xyz custom domain are added by hand in the
+  // dashboard, so they are left out here and a deploy never touches them.
+
+  // Plain variables live here, because a deploy from GitHub replaces any plain variable
+  // that was only set in the dashboard. Fill in the status page id.
+  "vars": {
+    "MAINTENANCE_HOST": "maintenance.citymetro.xyz",
+    "BETTERSTACK_STATUS_PAGE_ID": "268412",
+    "STATUS_URL": "status.citymetro.xyz",
+    "EXCLUDE_HOSTS": ""
+  }
+
+  // Secrets stay in the dashboard (Settings > Variables and secrets) and survive deploys:
+  //   BETTERSTACK_TOKEN
+  //   RESOURCES_KEY
+}
