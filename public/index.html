@@ -11,11 +11,7 @@
   :root { --ink:#111; --muted:#6b6b6b; --line:#e6e6e6; --link:#0b57d0; }
   * { box-sizing:border-box; }
   html, body { margin:0; background:#fff; color:var(--ink); }
-  body {
-    font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh; display:flex; flex-direction:column;
-  }
+  body { font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
   header, main, footer { width:100%; max-width:960px; margin:0 auto; padding-left:24px; padding-right:24px; }
   header { padding-top:28px; }
   header img { height:40px; width:auto; display:block; }
@@ -70,7 +66,6 @@
     } catch (e) {}
     return 'https://citymetro.xyz/';
   }
-
   function fmt(iso) {
     return new Date(iso).toLocaleString([], { weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short' });
   }
@@ -88,7 +83,6 @@
     if (hasUntil) $('until').textContent = fmt(s.until);
     if (s.statusUrl) { $('status-link').href = s.statusUrl; $('status-link').hidden = false; }
   }
-
   function check() {
     fetch('/api/status', { cache:'no-store' })
       .then(function (r) { return r.json(); })
@@ -98,7 +92,6 @@
       })
       .catch(function () {});
   }
-
   check();
   setInterval(check, 30000);
 })();
